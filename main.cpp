@@ -106,11 +106,6 @@ int main() {
 
         case 8: {
             engine.analyze(c, kb);
-
-            string result =
-                "Analysis completed for Case ID: " +
-                to_string(c.get_case_id());
-
             break;
         }
 
