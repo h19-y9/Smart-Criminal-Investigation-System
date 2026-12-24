@@ -23,10 +23,7 @@ A C++ OOP project designed to organize investigation cases, evidence, suspects, 
 - Composition
 - Constructors
 - Vectors
-- Getters
-- References and Const
-- Loops and Conditions
-
+- Destructor
 ## 4. Example
 
 **Case:** The Missing Phone
