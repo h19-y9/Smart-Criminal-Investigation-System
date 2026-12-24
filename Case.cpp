@@ -2,7 +2,6 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <fstream>
 using namespace std;
 
 //class person
@@ -111,14 +110,35 @@ const vector<Suspect>& Case::getSuspect_List() const {
 
 
 //Add
-void Case::addEvidence(const Evidence& e){
+bool Case::addEvidence(const Evidence& e){
+	for(int i=0;i<evidence_list.size();i++){
+        if(evidence_list[i].getevidence_id()==e.getevidence_id()){
+            cout<<"this ID already exists. Tray again.\n";
+            return false;
+        }
+    }
 	evidence_list.push_back(e);
+	return true;
 }
-void Case::addSuspect(const Suspect& s){
+bool Case::addSuspect(const Suspect& s){
+	for(int i=0;i<suspect_list.size();i++){
+        if(suspect_list[i].getPersonID()==s.getPersonID()){
+            cout<<"this ID already exists. Tray again.\n";
+            return false;
+        }
+    }
 	suspect_list.push_back(s);
+	return true;
 }
-void Case::addWitness(const Witness& w){
+bool Case::addWitness(const Witness& w){
+	for(int i=0;i<witness_list.size();i++){
+        if (witness_list[i].getPersonID()==w.getPersonID()){
+            cout<<"this ID already exists. Tray again.\n";
+            return false;
+        }
+    }
 	witness_list.push_back(w);
+	return true;
 }
 
 //remove
