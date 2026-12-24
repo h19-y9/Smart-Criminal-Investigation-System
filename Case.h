@@ -79,9 +79,9 @@ public:
 	const vector<Suspect>& getSuspect_List() const;
 
 	//add
-	void addEvidence(const Evidence& e);
-	void addSuspect(const Suspect& s);
-	void addWitness(const Witness& w);
+	bool addEvidence(const Evidence& e);
+	bool addSuspect(const Suspect& s);
+	bool addWitness(const Witness& w);
 	//remove
 	void removeEvidence(int id);
 	void removeSuspect(int id);
