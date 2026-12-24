@@ -14,6 +14,7 @@ int main() {
 
     int choice;
     char again;
+    bool added;
 
     // Enter Case Information
     cout << "\n========== Case Information ==========\n";
@@ -41,12 +42,13 @@ int main() {
             do {
                 Evidence e;
                 e.inputEvidence();
-                c.addEvidence(e);
-
+               added=c.addEvidence(e);
+                
+                if(added){
                 cout << "Add another evidence? (y/n): ";
-                cin >> again;
+                cin >> again;}
 
-            } while (again == 'y' || again == 'Y');
+            } while (!added||again == 'y' || again == 'Y');
             break;
         }
 
@@ -54,12 +56,13 @@ int main() {
             do {
                 Suspect s;
                 s.input();
-                c.addSuspect(s);
-
+                added=c.addSuspect(s);
+                
+                 if(added){
                 cout << "Add another suspect? (y/n): ";
-                cin >> again;
+                cin >> again;}
 
-            } while (again == 'y' || again == 'Y');
+            } while (!added||again == 'y' || again == 'Y');
             break;
         }
 
@@ -67,12 +70,13 @@ int main() {
             do {
                 Witness w;
                 w.input();
-                c.addWitness(w);
+                added=c.addWitness(w);
 
+                 if(added){
                 cout << "Add another witness? (y/n): ";
-                cin >> again;
+                cin >> again;}
 
-            } while (again == 'y' || again == 'Y');
+            } while (!added||again == 'y' || again == 'Y');
             break;
         }
 
@@ -108,12 +112,14 @@ int main() {
             engine.analyze(c, kb);
             break;
         }
+        case 0:{
+            cout<<"Goodbye";
+            break;
+        }
 
         default:
             cout << "Invalid choice. Try again." << endl;
         }
-
     } while (choice != 0);
-
     return 0;
 }
